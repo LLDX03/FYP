@@ -1,0 +1,331 @@
+<%- include('top') %>
+    <link href="css/data.css" rel="stylesheet" />
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script
+        src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
+    <script type="text/javascript">
+        // Require login to see this page.
+        app.auth.forceLogin()
+
+        //get Location data
+        app.api.get('location', function (error, data) {
+            for (let row in data) {
+                //format time to local time than push
+                data[row].createdAt = new Date(data[row].createdAt).toLocaleString();
+                data[row].updatedAt = new Date(data[row].updatedAt).toLocaleString();
+                $.scope.LocationTable.push(data[row]);
+            }
+        })
+
+        //get sensor data
+        app.api.get('sensor', function (error, data) {
+            for (let row in data) {
+                //format time to local time than push
+                data[row].createdAt = new Date(data[row].createdAt).toLocaleString();
+                data[row].updatedAt = new Date(data[row].updatedAt).toLocaleString();
+                $.scope.SensorTable.push(data[row]);
+            }
+        })
+    </script>
+    <br>
+    <br>
+
+    <body>
+
+        <div class="air-quality-container">
+            <!-- header -->
+            <div class="header-container">
+                <h1>Daily Air Quality Data Chart</h1>
+            </div>
+            <br>
+            <div class="chart-container">
+                <canvas id="DailyDataChart"></canvas>
+            </div>
+            <div class="button-container">
+                <button id="psiButton">PSI</button>
+                <button id="tempButton">Temperature</button>
+                <button id="humButton">Humidity</button>
+                <button id="o3Button">O3</button>
+                <button id="no2Button">NO2</button>
+                <button id="so2Button">SO2</button>
+                <button id="coButton">CO</button>
+            </div>
+            <!-- weekly -->
+            <div class="header-container">
+                <h1>Weekly Air Quality Data Chart</h1>
+            </div>
+            <br>
+            <div class="chart-container">
+                <canvas id="WeeklyDataChart"></canvas>
+            </div>
+            <div class="button-container">
+                <button id="weeklypsiButton">PSI</button>
+                <button id="weeklytempButton">Temperature</button>
+                <button id="weeklyhumButton">Humidity</button>
+                <button id="weeklyo3Button">O3</button>
+                <button id="weeklyno2Button">NO2</button>
+                <button id="weeklyso2Button">SO2</button>
+                <button id="weeklycoButton">CO</button>
+            </div>
+            <!-- montly -->
+            <div class="header-container">
+                <h1>Monthly Air Quality Data Chart</h1>
+            </div>
+            <br>
+            <div class="chart-container">
+                <canvas id="MonthlyDataChart"></canvas>
+            </div>
+            <div class="button-container">
+                <button id="monthlypsiButton">PSI</button>
+                <button id="monthlytempButton">Temperature</button>
+                <button id="monthlyhumButton">Humidity</button>
+                <button id="monthlyo3Button">O3</button>
+                <button id="monthlyno2Button">NO2</button>
+                <button id="monthlyso2Button">SO2</button>
+                <button id="monthlycoButton">CO</button>
+            </div>
+            <div class="legend-container">
+                <h1>Legend</h1>
+                <div class="legend">
+                    <!-- PSI -->
+                    <div class="legend-item">
+                        <div class="legend-text">PSI (Particulate Matter): Healthy (0 - 50 μg/m³), Moderate (51 - 100 μg/m³), Unhealthy (101 - 200 μg/m³)</div>
+                    </div>
+                    <!-- O3 -->
+                    <div class="legend-item">
+                        <div class="legend-text">O3 or Ozone: Healthy (0 - 20 ppm), Moderate (21 - 70 ppm), Unhealthy (71 - 200 ppm)</div>
+                    </div>
+                    <!-- NO2 -->
+                    <div class="legend-item">
+                        <div class="legend-text">NO2 or Nitrogen Dioxide: Healthy (0 - 40 ppm), Moderate (41 - 100 ppm), Unhealthy (101 - 200 ppm)</div>
+                    </div>
+                    <!-- SO2 -->
+                    <div class="legend-item">
+                        <div class="legend-text">SO2 or Sulfur Dioxide: Healthy (0 - 40 ppm), Moderate (41 - 100 ppm), Unhealthy (101 - 200 ppm)</div>
+                    </div>
+                    <!-- CO -->
+                    <div class="legend-item">
+                        <div class="legend-text">CO or Carbon Monoxide: Healthy (0 - 4.4 ppm), Moderate (4.5 - 9.4 ppm), Unhealthy (9.5 - 25 ppm)</div>
+                    </div>
+                    <!-- Humidity -->
+                    <div class="legend-item">
+                        <div class="legend-text">Humidity: Dry (0 - 50%), Humid (51 - 100%)</div>
+                    </div>
+                    <!-- Temperature -->
+                    <div class="legend-item">
+                        <div class="legend-text">Temperature: Cold (0 - 15°C), Cool (15 - 28°C), Hot (28 - 40°C)</div>
+                    </div>
+                </div>
+            </div>
+            
+
+
+            <br>
+            <div class="header-container">
+                <h1>Location Table</h1>
+            </div>
+            <table id="LocationTable" class="table table-striped LocationTable">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Location Name</th>
+                        <th>Added_By</th>
+                        <th>Description</th>
+                        <th>CreatedAt</th>
+                        <th>UpdatedAt</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!--  Table Content Goes Here -->
+                    <tr jq-repeat="LocationTable">
+                        <td>{{id}}</td>
+                        <td>{{name}}</td>
+                        <td>{{added_by}}</td>
+                        <td>{{description}}</td>
+                        <td>{{createdAt}}</td>
+                        <td>{{updatedAt}}</td>
+
+                </tbody>
+            </table>
+            <div class="header-container">
+                <h1>Sensor Table</h1>
+            </div>
+            <table id="sensorTable" class="table table-striped sensorTable">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Sensor Name</th>
+                        <th>Added_By</th>
+                        <th>Mac Address</th>
+                        <th>Description</th>
+                        <th>Location ID</th>
+                        <th>CreatedAt</th>
+                        <th>UpdatedAt</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!--  Table Content Goes Here -->
+                    <tr jq-repeat="SensorTable">
+                        <td>{{id}}</td>
+                        <td>{{name}}</td>
+                        <td>{{added_by}}</td>
+                        <td>{{mac_address}}</td>
+                        <td>{{description}}</td>
+                        <td>{{locationid}}</td>
+                        <td>{{createdAt}}</td>
+                        <td>{{updatedAt}}</td>
+                </tbody>
+            </table>
+            <br>
+            <div class="download-container">
+                <p>Download sensor data here:</p>
+                <button id="downloadCSVButton" onclick="downloadCSV()">Download CSV</button>
+                <br><br>
+                <button id="downloadCSVButton" onclick="downloadExcel()">Download Excel Sheet</button>
+            </div>
+        </div>
+    </body>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <script src="js/data.js"></script>
+    <!-- //download csv and excel -->
+    <script type="text/javascript">
+        //https://stackoverflow.com/questions/14964035/how-to-export-javascript-array-info-to-csv-on-client-side
+        function exportToCsv(filename, rows) {
+            var processRow = function (row) {
+                var finalVal = '';
+                for (var j = 0; j < row.length; j++) {
+                    var innerValue = row[j] === null ? '' : row[j].toString();
+                    if (row[j] instanceof Date) {
+                        innerValue = row[j].toLocaleString();
+                    };
+                    var result = innerValue.replace(/"/g, '""');
+                    if (result.search(/("|,|\n)/g) >= 0)
+                        result = '"' + result + '"';
+                    if (j > 0)
+                        finalVal += ',';
+                    finalVal += result;
+                }
+                return finalVal + '\n';
+            };
+
+            var csvFile = '';
+            for (var i = 0; i < rows.length; i++) {
+                csvFile += processRow(rows[i]);
+            }
+
+            var blob = new Blob([csvFile], { type: 'text/csv;charset=utf-8;' });
+            if (navigator.msSaveBlob) { // IE 10+
+                navigator.msSaveBlob(blob, filename);
+            } else {
+                var link = document.createElement("a");
+                if (link.download !== undefined) { // feature detection
+                    // Browsers that support HTML5 download attribute
+                    var url = URL.createObjectURL(blob);
+                    link.setAttribute("href", url);
+                    link.setAttribute("download", filename);
+                    link.style.visibility = 'hidden';
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                }
+            }
+        }
+        //content="application/vnd.ms-excel;charset=utf-8"
+        function exportToExcel(filename, rows) {
+            var processRow = function (row) {
+                var finalVal = '';
+                for (var j = 0; j < row.length; j++) {
+                    var innerValue = row[j] === null ? '' : row[j].toString();
+                    if (row[j] instanceof Date) {
+                        innerValue = row[j].toLocaleString();
+                    }
+                    var result = innerValue.replace(/"/g, '""');
+                    if (result.search(/("|,|\n)/g) >= 0) {
+                        result = '"' + result + '"';
+                    }
+                    if (j > 0) {
+                        finalVal += '\t'; // Use tabs for Excel format
+                    }
+                    finalVal += result;
+                }
+                return finalVal + '\n';
+            };
+
+            var excelFile = '';
+            for (var i = 0; i < rows.length; i++) {
+                excelFile += processRow(rows[i]);
+            }
+
+            var blob = new Blob([excelFile], { type: "application/vnd.ms-excel;charset=utf-8" });
+            if (navigator.msSaveBlob) { // IE 10+
+                navigator.msSaveBlob(blob, filename + '.xls');
+            } else {
+                var link = document.createElement("a");
+                if (link.download !== undefined) { // Feature detection
+                    // Browsers that support HTML5 download attribute
+                    var url = URL.createObjectURL(blob);
+                    link.setAttribute("href", url);
+                    link.setAttribute("download", filename);
+                    link.style.visibility = 'hidden';
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                }
+            }
+        }
+
+        //onclick call
+        function downloadCSV() {
+            app.api.get('sensor-data/', function (error, data) {
+                //to loop through the data and assign into map array
+                var formattedData = data.map(function (item) {
+                    return [
+                        item.id,
+                        item.sensorid,
+                        item.locationid,
+                        JSON.stringify(item.measurement), //to handle measurement object
+                        item.createdAt
+                    ];
+                });
+                exportToCsv('export.csv', [
+                    ['id', 'sensorid', 'locationid', 'measurement', 'createdAt'],
+                    ...formattedData
+                ]);
+
+            });
+        }
+        function downloadExcel() {
+            app.api.get('sensor-data/', function (error, data) {
+                //to loop through the data and assign into map array
+                var formattedData = data.map(function (item) {
+                    return [
+                        item.id,
+                        item.sensorid,
+                        item.locationid,
+                        JSON.stringify(item.measurement), //to handle measurement object
+                        item.createdAt
+                    ];
+                });
+                exportToExcel('export.xls', [
+                    ['id', 'sensorid', 'locationid', 'measurement', 'createdAt'],
+                    ...formattedData
+                ]);
+
+            });
+        }
+
+    </script>
+
+    <%- include('bot') %>
